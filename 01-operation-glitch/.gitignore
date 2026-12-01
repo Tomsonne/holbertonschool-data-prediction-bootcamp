@@ -1,0 +1,16 @@
+# Environnement virtuel
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Variables d'environnement
+.env
+
+# Systèmes / éditeurs
+.DS_Store
+.vscode/
