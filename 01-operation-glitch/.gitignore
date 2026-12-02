@@ -1,5 +1,8 @@
 # Environnement virtuel
 .venv/
+.venv
+# Copie réelle du venv, exclue de la synchro iCloud (.nosync)
+.venv.nosync/
 
 # Python
 __pycache__/
