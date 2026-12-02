@@ -18,6 +18,7 @@ Pipeline ETL (Extract, Transform, Load) pour restaurer le catalogue de jeux rét
 ├── notebooks/
 │   └── 01_data_cleaning.ipynb
 ├── assets/captures/
+│   └── compass_clean_games.png     # preuve du chargement (tâche 8)
 ├── docker-compose.yml              # MongoDB local (tâche 8)
 ├── requirements.txt
 └── README.md
@@ -53,7 +54,7 @@ python -m pip install -r requirements.txt
 
 ```bash
 python --version
-python -m pip show pandas numpy ipykernel | grep -E "^(Name|Version):"   # Windows : findstr "Name Version"
+python -m pip show pandas numpy ipykernel pymongo | grep -E "^(Name|Version):"   # Windows : findstr "Name Version"
 ```
 
 ## Ouvrir le notebook
@@ -74,12 +75,39 @@ jupyter notebook notebooks/01_data_cleaning.ipynb
 
 ```bash
 docker compose up -d     # démarre MongoDB sur 127.0.0.1:27017
+docker compose ps        # le service mongodb doit être "Up"
 docker compose down      # arrête le conteneur (les données restent dans le volume)
 ```
 
-Connexion avec MongoDB Compass : `mongodb://localhost:27017`.
+- Base : `retro_games`, collection : `clean_games` (créées au premier chargement par le notebook).
+- Connexion avec MongoDB Compass : `mongodb://localhost:27017`.
+- Le chargement vide uniquement la collection `clean_games` avant d'insérer : relancer la cellule ne crée pas de doublons.
+
+> Si le conteneur reste à l'état `Created`, le port 27017 est déjà pris par un autre MongoDB local
+> (vérifier avec `lsof -nP -iTCP:27017 -sTCP:LISTEN`). Arrêter ce service, puis relancer `docker compose up -d`.
+
+## Résultats
+
+| Étape | Lignes |
+|---|---|
+| Fichier source | 275 |
+| Après suppression des doublons exacts | 249 |
+| Après filtrage des prix (0 € < prix < 1 000 €) | 232 |
+| Après second passage sur les doublons | **231** |
+
+- 46 écritures de titres ramenées à 12 titres officiels.
+- Genres manquants → `Unknown` ; prix manquants → médiane (31,80 €, valeur imputée).
+- Dates converties en datetime (format français respecté) ; 28 dates inconnues conservées en `NaT` / `null`.
+- 231 documents chargés dans `retro_games.clean_games`, identiques au CSV exporté.
 
 ## Avancement
 
 - [x] 0. Préparation de l'environnement
 - [x] 1. Importation et audit initial
+- [x] 2. Doublons
+- [x] 3. Titres harmonisés
+- [x] 4. Valeurs manquantes
+- [x] 5. Dates
+- [x] 6. Prix aberrants et contrôle final
+- [x] 7. Export et bilan
+- [x] 8. Chargement MongoDB
