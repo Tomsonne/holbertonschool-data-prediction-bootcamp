@@ -1,0 +1,20 @@
+# Environnement virtuel
+.venv/
+venv/
+.venv
+# Copie réelle du venv, exclue de la synchro iCloud (.nosync)
+.venv.nosync/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Variables d'environnement
+.env
+
+# Systèmes / éditeurs
+.DS_Store
+.vscode/
