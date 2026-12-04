@@ -111,3 +111,7 @@ docker compose down      # arrête le conteneur (les données restent dans le vo
 - [x] 6. Prix aberrants et contrôle final
 - [x] 7. Export et bilan
 - [x] 8. Chargement MongoDB
+
+## Révision
+
+Ce projet a fait l'objet d'une révision : correction des fautes, harmonisation de la documentation et ajout de commentaires dans le code. Un cours reprenant les méthodes utilisées a également été créé : [cours_methodes_pandas_dataviz.ipynb](../cours/cours_methodes_pandas_dataviz.ipynb).

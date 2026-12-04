@@ -106,3 +106,7 @@ Périmètre : 573 observations Pro sur 800 (les 227 observations Amateur restent
 - [x] 6. Dataviz 2 : Le taux de victoire en un coup d'œil
 - [x] 7. Dataviz 3 : Chercher la corrélation (Scatter Plot)
 - [x] 8. Rapport exécutif
+
+## Révision
+
+Ce projet a fait l'objet d'une révision : correction des fautes, harmonisation de la documentation et ajout de commentaires dans le code. Un cours reprenant les méthodes utilisées a également été créé : [cours_methodes_pandas_dataviz.ipynb](../cours/cours_methodes_pandas_dataviz.ipynb).
