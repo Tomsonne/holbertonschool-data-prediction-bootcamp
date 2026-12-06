@@ -83,3 +83,7 @@ jupyter notebook notebooks/03_machine_learning.ipynb
 - Une prédiction de classe (0 ou 1) n'est pas une probabilité réelle de survie.
 - Les associations observées ne sont pas des causes : une arme liée à la survie dans les archives ne « fait » pas survivre.
 - Ce projet sert à découvrir le Machine Learning, pas à prendre des décisions concernant de vraies personnes.
+
+## Révision
+
+Ce projet a fait l'objet d'une révision : correction des fautes, harmonisation de la documentation et ajout de commentaires dans le code. Un cours reprenant les méthodes utilisées a également été créé : [cours_machine_learning.ipynb](../cours/cours_machine_learning.ipynb).
